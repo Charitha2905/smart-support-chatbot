@@ -1,5 +1,6 @@
 import uuid
 import json
+import logging
 from fastapi import APIRouter, Depends, HTTPException
 from app.api.deps import current_user
 from app.database import connect, as_dict
@@ -8,6 +9,7 @@ from app.services.assistant import respond
 from app.services.ticket_service import create_ticket
 
 router = APIRouter(prefix="/api", tags=["chat"])
+log = logging.getLogger(__name__)
 
 
 @router.post("/chat")
@@ -25,8 +27,12 @@ def chat(body: ChatRequest, user=Depends(current_user)):
     history = [as_dict(r) for r in reversed(rows[:-1])]
     from app.main import knowledge_base
     passages = knowledge_base.search(body.message) if knowledge_base else []
+    log.info("Chat retrieval chunks=%d matched=%d sections=%s", len(knowledge_base.chunks) if knowledge_base else 0,
+             len(passages), sorted({p.get("section", "") for p in passages}))
     reply, confidence, sources, escalated = respond(body.message, history, passages)
-    references = [{"source": p["source"], "excerpt": p["text"], "confidence": round(p.get("confidence", confidence), 3)} for p in passages]
+    references = [{"source": p["source"], "section": p.get("section", ""), "excerpt": p["text"],
+                   "confidence": round(p.get("confidence", confidence), 3),
+                   "retrieval": p.get("retrieval", "lexical")} for p in passages]
     ticket = None
     if escalated:
         ticket = create_ticket(user=user, conversation_id=cid,

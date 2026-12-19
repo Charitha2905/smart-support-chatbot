@@ -47,6 +47,32 @@ flowchart LR
 | API docs | OpenAPI / Swagger UI |
 | Delivery | Docker Compose, GitHub Actions |
 
+## Application Screenshots
+
+### 1. Login and Authentication
+![Login Page](./screenshots/01-login.png)
+
+### 2. Customer Chat Interface
+![Chat Interface](./screenshots\02-chat-interface.png)
+
+### 3. AI-Powered Responses
+![AI Response](./screenshots/03-ai-response.png)
+
+### 4. Conversation History
+![Conversations](./screenshots/04-conversations.png)
+
+### 5. Support Ticket Management
+![Tickets](./screenshots/05-tickets.png)
+
+### 6. User Account
+![Account](./screenshots/06-account.png)
+
+### 7. Admin Dashboard
+![Admin Dashboard](./screenshots/07-admin-dashboard.png)
+
+### 8. API Documentation
+![API Documentation](./screenshots/08-api-docs.png)
+
 ## Quick start
 
 Requires Python 3.10+ (Python 3.11 recommended).
@@ -185,8 +211,7 @@ screenshots/             Add product screenshots here
 
 ## Demo assets and publishing
 
-The project includes a runnable local demo and API docs. Add screenshots to `screenshots/` and link a hosted demo or short walkthrough here when one is published. No public deployment or demo video is configured by this repository.
-
+This repository includes eight screenshots demonstrating the customer interface, AI-powered responses, ticket management, admin dashboard, and API documentation. See the Application Screenshots section above.
 ## Security and deployment notes
 
 Set secrets only in environment variables or a secret manager; do not commit `.env`. Configure a long random `JWT_SECRET_KEY`, rotate bootstrap credentials after first launch, and use HTTPS at the deployment edge. SQLite is suitable for a single-instance demo; a multi-instance deployment should move to a managed database. Add rate limiting, account recovery, retention controls, and monitoring before a public launch. Retrieval confidence is a heuristic; review it against real company questions before using it as an operational SLA.

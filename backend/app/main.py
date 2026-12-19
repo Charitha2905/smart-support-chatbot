@@ -69,5 +69,6 @@ async def unhandled_error(request, exc):
 @app.get("/health", tags=["operations"])
 def health():
     from app.core.config import GEMINI_API_KEY
-    return {"status": "ok", "knowledge_chunks": len(knowledge_base.chunks) if knowledge_base else 0,
+    chunk_count = len(knowledge_base.chunks) if knowledge_base else 0
+    return {"status": "ok", "knowledge_chunks": chunk_count, "knowledge_ready": chunk_count > 0,
             "vector_search": bool(knowledge_base and knowledge_base.index), "gemini_enabled": bool(GEMINI_API_KEY)}
